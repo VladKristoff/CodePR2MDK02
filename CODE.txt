@@ -1,0 +1,43 @@
+years_input = int(input("Введите срок, на который берется кредит: "))
+summ_input = int(input("Введите желаемую сумму кредита: "))
+
+print(f"Желаемая сумма: {summ_input}.\nЖелаемый срок выплаты кредита: {years_input}")
+
+base_stavka = 15
+
+def raschet_stavki(stavka, summ_input, years_input):
+    if  10000 <= summ_input <= 100000:
+        pass
+
+    elif 100000 <= summ_input <= 500000:
+        stavka -= 1
+
+    elif 500000 <= summ_input <= 1000000:
+        stavka -= 2
+
+    elif summ_input > 1000000:
+        return "Индивидуальное значение"
+
+    else:
+        return "Некорректное значение"
+
+    if years_input < 3:
+        pass
+
+    elif 3<= years_input <= 5:
+        stavka += 1
+
+    elif 5<= years_input <= 10:
+        stavka += 2
+
+    elif years_input > 10:
+        return "Индивидуальное значение"
+
+    return stavka
+
+
+print(f"Ваша кредитная ставка: {raschet_stavki(base_stavka, summ_input, years_input)}%")
+
+
+
+
